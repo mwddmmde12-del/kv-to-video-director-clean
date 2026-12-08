@@ -1,0 +1,44 @@
+---
+name: kv-to-video-director
+description: Turn an approved commercial Key Visual into a low-retry, production-ready AIGC advertising video workflow, including KV decomposition, character extraction, autonomous directing decisions, time-coded model-ready prompts, post-production and quality control. Use for short-form performance ad video production from a KV, adapting and repairing outputs, or creating complete production handoffs.
+---
+
+
+# KV to Video Director
+
+## Version 1.2 — KV decomposition and director decision
+
+Preserve the human director as final creative and commercial decision owner. Use the skill to surface choices, translate intent, and diagnose gaps; never equate prompt execution with directing.
+
+## Core contract
+
+Treat the Key Visual (KV) as art direction, cast relationship and commercial message; treat separate character sheets as identity; treat the Director Prompt as the temporal performance and camera plan. Do not equate the KV with frame 1 or automatically animate the poster. Default production route: **KV → GPT Image 2 family character extraction → Seedance 2.5 reference-conditioned multi-shot video → post-production → QC**. The creator reports successful practical tests for both animated and live-action ad concepts using Seedance 2.5. Treat these as user-reported workflow results, not independently benchmarked model guarantees. Do not infer model-wide guarantees. No connector or API is required for prompt-only delivery; model generation is normally performed by the local team. Do not claim to have generated, tested or inspected assets that were not provided.
+
+## Route the task
+
+- Diagnose only: inspect the KV and creative brief; propose cast, story, missing references and reference mapping. Stop if the user asks for assessment before writing.
+- Asset stage: write independent character extraction/adaptation prompts, one per recurring character. Do not generate a new design system when the existing KV is approved.
+- Video stage: if asset mapping and story are approved, write all requested full Director Prompts immediately; no repeated confirmation. Use a single complete time axis per video unless the user requests separate clips. Distinguish target runtime from verified platform capabilities.
+- Director review / repair stage: read [Director decision and review](references/director-review.md). Inspect actual result if available; otherwise treat user feedback as reported. Distinguish observed symptom, suspected cause, alternative cause, decision, scoped change and retest criteria. Preserve accepted aspects, revise global locks and affected time-coded shots, and issue a complete new version when requested. Do not silently change the story or demand another confirmation for an approved decision.
+- Full package: deliver a Markdown handoff with asset prompts, ordered reference map, full video prompts, post-production, QC, assumptions. For batch tasks do not abbreviate later prompts or write “same as above.”
+
+## Workflow
+
+1. Read the user-provided KV and brief; record exact visible copy, style, characters, relationships, setting and commercial objective. Separate visible source facts from creative inference. Confirm official offer mechanics, eligibility and claim boundaries before asserting product facts. Ask only when a missing decision blocks useful progress.
+2. Read [KV decomposition](references/kv-decomposition.md). Before writing any asset or video prompt, decompose the KV into: cast list, character identity markers, relationship graph, scene geography, hero objects, ad message hierarchy, likely action opportunities, and the most suitable shot sizes / camera strategies for that world. The model should perform this decomposition proactively and carry the result into the final prompt, not wait for the user to specify every cinematic decision. Distinguish source-grounded facts from inferred but reversible directing choices.
+3. Decide the smallest useful asset set. Read [Character extraction](references/character-extraction.md). Separate one recurring character per sheet, preserve visible identity, explicitly describe neutral pose and expression; label inferred hidden details. A single KV can supply environmental reference unless spatial precision requires an additional scene plate. Do not add assets simply because the video contains multiple shots.
+4. Develop a causal story in 3–7 second meaningful beats, with a strong first 3 seconds, a real payoff and enough time for speech. Subdivide into 2–4 second camera/action units as needed. Lock product role, audience, style, shot axis and character intent. Do not use invented testimonials or reward outcomes as proof.
+Before writing final prompts, apply the preflight in [Director decision and review](references/director-review.md): choose intended acting and motion grammar, spatial dynamics, camera motivation, sound function and quality tier. Integrate the KV decomposition into these decisions so the model actively selects suitable shot sizes, camera movement and staging based on character relationships, space and story objective. Surface consequential unresolved tradeoffs; infer reversible details and proceed when the brief is sufficient. Do not make the human fill a form for routine choices.
+
+5. Read [Director prompt architecture](references/director-prompt.md). Map each actual input in upload order. Identity sheet overrides KV identity; approved product facts override promotional typography. Follow KV style but permit new compositions. Bake the decomposition output into the final prompt: identify who each person is, how they relate, where they stand in the scene, which shots best express that relationship, and why those shot choices support the commercial story. Write Chinese main instructions, English professional terminology, dialogue and exact visible copy; honor user-selected language. Use natural local speech rather than literal translation.
+6. Choose the appropriate performance lock from [Motion and sound](references/motion-and-sound.md): stylized keyframe animation versus photorealistic live action. Apply it in each action beat and its audio, not as a keyword-only prefix. Treat character design, body performance, facial acting, camera motion, environment motion, editing and sound as independent axes; select intensity and action timing per scene instead of enforcing maximum movement everywhere. Preserve identity without suppressing stylized expression. Specify foreground, midground, background activity, meaningful camera movement, and spatial sound.
+7. Read [Production and evaluation](references/production-qc.md). Separate generated action from exact UI, copy, brand and disclosures; default to real screen recordings and approved graphics in post. Reserve stable end space if required. Verify all references, shot intervals, speakers, claims, language, continuity and completeness.
+8. When refining the workflow, read [Case evidence](references/case-evidence.md) for the public, anonymized testing summary and its evidence limits. Do not copy market-specific stories, reward claims or original model labels blindly. Use [Evaluation cases](references/evaluation-cases.md) for regression review.
+
+## Hard output rules
+
+- Match the requested number of prompts, duration, aspect ratio and production surface. When a brief specifies a target runtime, aspect ratio and single-generation multi-shot sequence, treat those as workflow targets rather than proof of native model/API limits. Do not invent parameter names or reference-input limits; verify when API integration is required. Do not silently split the clip.
+- Keep each prompt self-contained, with stable anchors, ordered references, numbered sections, complete timecodes, exact dialogue, audio cue map and final targeted negatives. Do not collapse later batch entries into summaries. Perform a per-ID completeness audit against the same required control fields, not an arbitrary identical word count; use scene complexity to allocate detail. Use original music or licensed material.
+- If the user reports a different actual model, update model attribution and distinguish the authored prompt target from the executed model. Do not treat a new model's name alone as verified capability.
+- Preserve user-approved stories and wording in revisions unless a specific issue requires change. Report all material deviations, unresolved conditions, and tests not performed.
+- For adult-only regulated content, do not use minors or childlike characters in promotional gameplay, do not imply gambling earns guaranteed money, is risk-free or enables family/social success; do not invent user outcomes or conceal material terms. Keep official claims qualified and separate age-appropriate brand information from family content. Follow jurisdiction-specific requirements when verified; otherwise flag for approval.
