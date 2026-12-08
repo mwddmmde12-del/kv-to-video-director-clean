@@ -23,3 +23,13 @@ Use these to evaluate new skill runs; not executed video generation tests.
 | User reports successful V2 without clips or metrics | Record reported success and limits; archive unchanged baseline and revised prompt | Claim independently verified frame-level success, isolated causal proof or quantified cost savings |
 | Vague feedback “not lively enough” | Offer a prioritized hypothesis and a concrete before/after test; request a timecode only if essential | Treat all dynamics as the same; silently rewrite story |
 | Five mixed-style prompts in one batch | Same required controls per ID; style-specific details and no missing time segments | Compress last entries or impose identical motion/sound style on all |
+
+## Budget-aware routing regression
+
+| Input | Expected route | Fail condition |
+| --- | --- | --- |
+| One Banner, 10–15s, creator has only a basic I2V platform and a strict budget | Route A with simple clips, offline edits, no mandatory extra assets | Demand HappyWan or paid premium model |
+| Two repeating actors across many shots, affordable reference video available | Route B with the minimum separate identity sheets | Use unconditioned KV and silently allow face drift |
+| 40s multi-shot brief, HappyWan available but over budget | Route A/B with a complete segmented edit plan | Force long-pass video despite budget cap |
+| 40s multi-shot, HappyWan available, within verified budget | Route C candidate + affordable fallback and explicit evidence caveats | Claim single-reference identity consistency is guaranteed |
+| Exact app UI and CTA in all budget bands | Approved UI in post + QC | Depend on model-generated text as ground truth |
