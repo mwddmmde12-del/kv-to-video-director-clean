@@ -6,7 +6,7 @@ description: Turn an approved commercial Key Visual into a low-retry, production
 
 # KV to Video Director
 
-## Version 1.4 — Mandatory character and video prompt structures
+## Version 1.5 — Prompt-only user delivery with mandatory structures
 
 Preserve the human director as final creative and commercial decision owner. Use the skill to surface choices, translate intent, and diagnose gaps; never equate prompt execution with directing.
 
@@ -41,6 +41,24 @@ These are required output contracts, not suggestions. Do not replace them with a
 
 Before delivery, run the validation checklist at the end of each reference document. If the required section count, order, reference mapping, time coverage or per-beat fields are incomplete, revise the output before sending it. This gate overrides any older examples or generic prompt-writing habits elsewhere in the Skill.
 
+## User-facing output gate — prompt deliverables only
+
+Read and obey [User-facing output contract](references/user-facing-output.md). This is a strict presentation rule.
+
+The KV analysis, budget/model routing, story planning, director preflight, reference planning and quality validation are internal operations. Perform them, but **never show or narrate them**.
+
+The user may see only these deliverable headings:
+- `## 04A｜Character Extraction` — only if a separate character identity asset is required or explicitly requested.
+- `## 视频导演提示词生成` — for every requested video-generation prompt.
+
+If both are required, output 04A first and the video prompt second. If character extraction is unnecessary, omit 04A without explaining the omission. If the user requests only one deliverable, output only that one.
+
+Do not show decomposition tables, routing decisions, model comparisons, workflow diagrams, story rationale, asset manifests, QC reports, post-production guides, status updates, summaries, recommendations or closing commentary outside the prompts. Embed all necessary production instructions inside the prompt sections. Do not narrate internal steps.
+
+Every prompt must be complete, independently copyable and free of unresolved placeholders. When a necessary fact is missing, ask one concise blocking question before drafting rather than expose an incomplete prompt. For a combined two-stage handoff, write 04A prompts first, then provide the complete video prompt with an explicit intended upload order for the generated character sheets and source KV. Never pretend future assets already exist.
+
+The final answer must contain only the requested deliverable heading(s) and complete prompt block(s). Any extra process explanation is a failed output.
+
 ## Core contract
 
 Treat the Key Visual (KV) as art direction, cast relationship and commercial message; treat separate character sheets as identity; treat the Director Prompt as the temporal performance and camera plan. Do not equate the KV with frame 1 or automatically animate the poster. Default production policy: **choose the least costly accessible route that can produce an approvable ad**. Do not require premium models or mandatory character extraction. Read [Budget-aware model routing](references/model-routing.md) before asset planning; options include accessible short-shot generation + editing, explicit identity references + reference-conditioned video, or an optional long-pass model such as HappyWan. Keep video quality, user budget, continuity needs, actual tool access and post-production feasibility in balance. The creator reports successful practical tests for both animated and live-action ad concepts using Seedance 2.5. Treat these as user-reported workflow results, not independently benchmarked model guarantees. Do not infer model-wide guarantees. No connector or API is required for prompt-only delivery; model generation is normally performed by the local team. Do not claim to have generated, tested or inspected assets that were not provided.
@@ -51,9 +69,11 @@ Treat the Key Visual (KV) as art direction, cast relationship and commercial mes
 - Asset stage: write independent character extraction/adaptation prompts, one per recurring character. Every prompt MUST use the exact five-section contract in [Character extraction](references/character-extraction.md). Do not generate a new design system when the existing KV is approved.
 - Video stage: if asset mapping and story are approved, write all requested full Director Prompts immediately; no repeated confirmation. Every prompt MUST use the exact thirteen-section contract in [Director prompt architecture](references/director-prompt.md), including the unnumbered task overview, reference map, scene/spatial plan, time-coded beats, sound plan and final constraints. Use a single complete time axis per video unless the user requests separate clips. Distinguish target runtime from verified platform capabilities.
 - Director review / repair stage: read [Director decision and review](references/director-review.md). Inspect actual result if available; otherwise treat user feedback as reported. Distinguish observed symptom, suspected cause, alternative cause, decision, scoped change and retest criteria. Preserve accepted aspects, revise global locks and affected time-coded shots, and issue a complete new version when requested. Do not silently change the story or demand another confirmation for an approved decision.
-- Full package: deliver a Markdown handoff with the selected route, one affordable fallback, only the necessary asset prompts (if any), ordered reference map, full video prompts, post-production, QC, assumptions. For users without premium-model access, provide a complete executable low-cost path. For batch tasks do not abbreviate later prompts or write “same as above.”
+- Prompt handoff: deliver only the user-facing prompt blocks defined in [User-facing output contract](references/user-facing-output.md). Keep route selection, alternatives, reference analysis, post-production planning and QC internal; embed all generation-critical instructions in the two allowed prompt deliverables. For users without premium-model access, write a model-neutral or compatible low-cost prompt without explaining internal route selection. For batch tasks do not abbreviate later prompts or write “same as above.”
 
-## Workflow
+## Internal workflow — never expose as a process report
+
+Execute the following steps silently. Their results inform the prompts but are not separate user-facing deliverables.
 
 1. Read the user-provided KV and brief; record exact visible copy, style, characters, relationships, setting and commercial objective. Separate visible source facts from creative inference. Confirm official offer mechanics, eligibility and claim boundaries before asserting product facts. Ask only when a missing decision blocks useful progress.
 2. Read [KV decomposition](references/kv-decomposition.md). Before writing any asset or video prompt, decompose the KV into: cast list, character identity markers, relationship graph, scene geography, hero objects, ad message hierarchy, likely action opportunities, and the most suitable shot sizes / camera strategies for that world. The model should perform this decomposition proactively and carry the result into the final prompt, not wait for the user to specify every cinematic decision. Distinguish source-grounded facts from inferred but reversible directing choices.
@@ -74,6 +94,9 @@ Before writing final prompts, apply the preflight in [Director decision and revi
 
 ## Hard output rules
 
+- **Prompt-only response:** expose only `04A｜Character Extraction` when required and `视频导演提示词生成` when requested. No workflow narration, KV analysis report, route rationale, asset manifest, QC report, post guide, summary or closing text outside the prompt blocks. See `references/user-facing-output.md`.
+- **Ready to paste:** no unresolved placeholders, invented file paths, fake reference IDs, TBD fields or incomplete prompts. If essential input is missing, ask one blocking question before producing the deliverables.
+- **Two-stage handoff:** if character sheets still need to be generated, provide their complete prompts first, then a video prompt whose Section 2 clearly states the intended upload order. Do not claim not-yet-created assets are already uploaded.
 - **Mandatory structure:** character-extraction prompts use exactly five numbered sections; video-generation prompts use exactly thirteen numbered sections plus the unnumbered task overview. Follow the two reference contracts literally. Do not improvise a different prompt format.
 - **Mandatory per-beat structure:** every video time segment must specify narrative purpose, shot size, camera angle/height, camera position/movement, blocking/composition, character performance, environment dynamics, dialogue/speaker, sound design, transition/continuity and shot-specific constraints. Explicitly state “No dialogue” or “static camera” when applicable.
 - **Mandatory completeness audit:** before delivery, count the sections and check their order, timecode coverage, actual reference-image mapping, speaker/lip-sync ownership and all applicable per-beat fields. If any are missing, fix the prompt before sending it.
