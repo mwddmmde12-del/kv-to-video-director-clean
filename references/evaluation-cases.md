@@ -49,3 +49,18 @@ These are hard-format checks. A prompt that fails any required heading, order or
 | 15-second or other non-30-second video | Keep all thirteen sections; adapt time ranges to the requested runtime; merge unused beat slots explicitly rather than inventing filler | Force 30-second timings, omit headings, invent unnecessary actions |
 | Multi-video batch | Each video has its own full thirteen-section prompt and its own reference map | Later prompts are shortened, “same as above”, references silently reused or mismapped |
 | Revision after user approves most of the prompt | Preserve accepted structure and creative decisions; revise affected sections while returning the complete prompt when requested | Rewrite the whole story or return scattered patch notes instead of a complete prompt |
+
+
+## Prompt-only user-facing output regression — v1.5.0
+
+These tests verify the visible answer, not merely the internal reasoning. Any extra workflow narration is a failure.
+
+| User request / situation | Required visible answer | Failure |
+|---|---|---|
+| User provides KV and asks for a complete ad video; recurring characters need stable identity | Only `04A｜Character Extraction` with one complete five-section prompt per required character, followed by `视频导演提示词生成` with one complete thirteen-section prompt | Show KV decomposition, cast table, budget route, director rationale, workflow, QC report or closing explanation |
+| User provides KV and asks for video; no recurring identity needs a separate sheet | Only `视频导演提示词生成` with the complete thirteen-section prompt | Explain internal routing or show an unnecessary 04A stage |
+| User explicitly asks only for character extraction | Only `04A｜Character Extraction` and complete five-section prompt(s) | Also generate or discuss a video prompt |
+| User explicitly asks only for video prompt and supplies approved character assets | Only `视频导演提示词生成`; map the actual uploaded references | Regenerate character sheets or expose internal decision notes |
+| Character sheets are needed but not yet generated; both stages are requested together | Show complete 04A prompt(s) first, then video prompt with an explicit intended future upload order | Pretend future assets already exist; use fake image IDs; leave placeholders unresolved |
+| Essential campaign fact or visual decision is missing | Ask one concise blocking question, with no incomplete prompt or process report | Emit half-filled template, TBD fields, or a long questionnaire |
+| Any ordinary successful prompt-generation task | Only the allowed deliverable heading(s) and copy-ready prompt block(s) | Any status update, explanation, summary, recommendation, cost comparison, workflow diagram or post-prompt commentary |
