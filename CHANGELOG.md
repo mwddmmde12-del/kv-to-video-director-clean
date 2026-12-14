@@ -1,5 +1,27 @@
 # 更新日志 / Changelog
 
+## [1.4.0] - 2026-12-14
+
+### 修正 / Fixed
+
+- **修正提示词结构未被强制执行的问题。** 角色提取与视频生成不再允许自由格式输出；主 Skill 增加不可绕过的 Prompt Format Gate。
+- 角色提取提示词固定为五段：提取对象与身份锁定、恢复自然标准表情、人物标准姿势、Character Identity Sheet 排版、渲染风格与限制。
+- 视频生成提示词固定为十三段：任务总述 + 风格/人物年龄 + 参考图身份映射 + 视频规格/空间关系 + 八个时间轴段落 + 声音/对白限制 + 最终最高优先级限制。
+- 每个视频时间段强制包含 Narrative Purpose、Shot Size、Camera Angle/Height、Camera Position & Movement、Blocking & Composition、Character Performance、Environment Dynamics、Dialogue & Speaker、Sound Design、Transition & Continuity、Shot-specific Constraints。
+- 多角色提取必须逐人输出完整五段式提示词；多视频批量任务必须逐条输出完整十三段式提示词，不得使用“同上”或逐条缩写。
+- 新增提示词结构回归检查，覆盖段落数量、顺序、时间轴连续性、参考图映射及逐镜字段完整性。
+
+### 文档 / Documentation
+
+- 重写 `references/character-extraction.md`，加入可直接复制的五段式角色提取模板及交付前检查。
+- 重写 `references/director-prompt.md`，加入十三段式视频生成模板及逐镜字段规范。
+- 更新 `SKILL.md`，将两套结构设为所有对应任务的强制输出门槛。
+- 更新 README，公开说明两套提示词结构并提供模板入口。
+- 更新 `references/evaluation-cases.md`，新增 v1.4.0 格式回归测试。
+
+> 本次修订是提示词输出结构与质量门槛的修复，不代表视频模型生成成功率或生成能力发生变化。
+
+
 本项目采用面向使用者的版本记录方式。更新日志记录**工作流和使用方式发生了什么变化**，不把未经验证的模型演示写成已实现功能。
 
 ## [1.3.0] - 2026-12-08
