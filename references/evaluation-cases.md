@@ -33,3 +33,19 @@ Use these to evaluate new skill runs; not executed video generation tests.
 | 40s multi-shot brief, HappyWan available but over budget | Route A/B with a complete segmented edit plan | Force long-pass video despite budget cap |
 | 40s multi-shot, HappyWan available, within verified budget | Route C candidate + affordable fallback and explicit evidence caveats | Claim single-reference identity consistency is guaranteed |
 | Exact app UI and CTA in all budget bands | Approved UI in post + QC | Depend on model-generated text as ground truth |
+
+
+## Mandatory prompt-structure regression — v1.4.0
+
+These are hard-format checks. A prompt that fails any required heading, order or field is a failed Skill output even if the prose sounds cinematic.
+
+| Request | Required output | Failure |
+|---|---|---|
+| Extract one character from an approved KV | One complete prompt with exactly five sections: target/identity lock; neutral expression; standard pose; Character Identity Sheet layout; render style/restrictions | Free-form paragraph, missing neutral expression, missing pose/layout, multiple people blended |
+| Extract three characters from one KV | Three independent prompts, each with the complete five-section structure and character-specific exclusions/identity details | One shared group prompt, “same as above”, shared identity details copied across characters |
+| Generate a video from character sheets plus a KV | One unnumbered task overview plus exactly thirteen numbered sections in canonical order | Alternate heading system, omitted section, screenplay/table instead of copy-ready prompt |
+| Generate a 30-second multi-shot video | Eight contiguous time-coded slots across Sections 4–11, defaulting to 0–3, 3–7, 7–11, 11–15, 15–19, 19–23, 23–27, 27–30 seconds unless story requires adjusted boundaries | Missing time, overlaps/gaps, timecodes do not reach final runtime |
+| Any video time-coded beat | Narrative Purpose; Shot Size; Camera Angle/Height; Camera Position & Movement; Blocking & Composition; Character Performance; Environment Dynamics; Dialogue & Speaker; Sound Design; Transition & Continuity; Shot-specific Constraints | Beat is only a vague paragraph or omits camera, performance, sound or continuity decisions |
+| 15-second or other non-30-second video | Keep all thirteen sections; adapt time ranges to the requested runtime; merge unused beat slots explicitly rather than inventing filler | Force 30-second timings, omit headings, invent unnecessary actions |
+| Multi-video batch | Each video has its own full thirteen-section prompt and its own reference map | Later prompts are shortened, “same as above”, references silently reused or mismapped |
+| Revision after user approves most of the prompt | Preserve accepted structure and creative decisions; revise affected sections while returning the complete prompt when requested | Rewrite the whole story or return scattered patch notes instead of a complete prompt |
