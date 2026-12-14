@@ -19,7 +19,23 @@ Whenever this Skill writes a **character-extraction prompt**, it MUST follow the
 4. 【四、Character Identity Sheet排版】
 5. 【五、渲染风格与限制】
 
-Whenever this Skill writes a **video-generation prompt**, it MUST follow the exact thirteen-section structure in [Video Generation Prompt — Mandatory 13-Section Contract](references/director-prompt.md): an unnumbered task overview, followed by the thirteen numbered sections in the specified order. Sections 4–11 must contain time-coded beats and the complete per-beat directing fields.
+Whenever this Skill writes a **video-generation prompt**, it MUST follow the exact thirteen-section structure in [Video Generation Prompt — Mandatory 13-Section Contract](references/director-prompt.md): an unnumbered task overview, followed by these thirteen numbered sections in this exact order:
+
+1. 【一、最高优先级：画面风格及人物年龄】
+2. 【二、参考图片与人物身份锁定】
+3. 【三、视频规格、场景与空间关系】
+4. 【四、[time range]：Opening Hook / Story Beat】
+5. 【五、[time range]：Story Beat】
+6. 【六、[time range]：Story Beat】
+7. 【七、[time range]：Story Beat】
+8. 【八、[time range]：Story Development】
+9. 【九、[time range]：Story Development】
+10. 【十、[time range]：Narrative Payoff】
+11. 【十一、[time range]：独立落版 / Final End Card】
+12. 【十二、声音、音乐与人物对白限制】
+13. 【十三、最终最高优先级限制】
+
+Sections 4–11 must contain time-coded beats and the complete per-beat directing fields: Narrative Purpose, Shot Size, Camera Angle / Height, Camera Position & Movement, Blocking & Composition, Character Performance, Environment Dynamics, Dialogue & Speaker, Sound Design, Transition & Continuity, and Shot-specific Constraints.
 
 These are required output contracts, not suggestions. Do not replace them with a free-form paragraph, a generic screenplay, a storyboard table, a shortened prompt, a custom heading system or a summary. Do not omit sections. Keep the canonical headings and order; fill them with task-specific content. If a field is genuinely inapplicable, state that explicitly rather than silently dropping it. For multiple characters or multiple videos, output a separate complete prompt for each item. Never use “same as above”, “ditto”, “same setup” or progressively shorter prompts.
 
