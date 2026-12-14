@@ -1,81 +1,241 @@
-# Director Prompt architecture
+# Video Generation Prompt — Mandatory 13-Section Contract
 
-## Contents
-- Contract and premise
-- KV decomposition layer
-- Priority and references
-- Temporal director instructions
-- Sound and end frame
-- Batch delivery
+This file defines the **required output structure** for every video-generation prompt produced by KV-to-Video Director. The structure is based on the project owner's production-tested prompt pattern. It is a hard output contract, not optional advice.
 
-## Contract and premise
+## 1. Preflight before writing
 
-Open with duration, aspect ratio, medium, audience/market, one-generation multi-shot intent if requested, and a 2–4 sentence causal story. State the exact campaign facts independently of the sample KV. A hook is an event/tension, not a generic brand greeting. Set the story's initial condition, the change, and the final state. Maintain 3–7 second meaningful progression; use short shot-level units, usually 2–4 seconds, when cuts or inserts are needed. Reserve enough speaking time; read lines aloud conceptually and estimate, do not claim actual rehearsal.
+Before composing the final prompt, inspect the KV and brief and determine:
+- What the KV contributes: visual style, environment, palette, composition cues and/or commercial message.
+- What each character sheet contributes: one character's identity, face, body, wardrobe and accessories.
+- The causal story: initial condition, trigger, reaction, change and payoff.
+- The scene geography: entrances, exits, eyelines, screen direction, blocking zones, props and camera axis.
+- The actual production route, model availability, target runtime, aspect ratio and whether single-generation multi-shot output is explicitly requested.
+- The intended performance grammar: stylized keyframe animation, photorealistic live action or another explicitly requested style.
 
-## KV decomposition layer
+Do not automatically animate the poster or treat the KV as frame 1. A KV can be a style/environment reference while character sheets control identity. Do not invent missing reference images or platform capabilities.
 
-Before drafting the numbered prompt, the model must first interpret the KV as a directing source and extract a reusable planning layer. This step is mandatory unless the user explicitly provides a fully approved storyboard. Decompose the KV into: (1) character roster and identity markers, (2) relationship and power dynamics, (3) scene geography and likely blocking zones, (4) hero props / UI / offer carriers, (5) ad message hierarchy, (6) plausible action verbs per character, and (7) the most suitable shot-size and camera options for revealing those relationships and actions.
+## 2. Mandatory output contract
 
-Write this decomposition into the working logic of the prompt rather than as a hidden thought only: the final prompt should clearly reflect who the people are, how they relate, what part of the environment matters, and why a given shot size or movement is chosen. The model should not wait for the user to prescribe every close-up, two-shot or wide shot. It should propose the most suitable cinematic coverage from the KV and story goal. Distinguish source-grounded facts from inferred but flexible directing choices. When a KV strongly implies a relationship, such as family warmth, rivalry, seller/buyer, flirtation or group celebration, convert that into blocking and coverage strategy.
+Whenever the user requests a video-generation prompt, produce a complete, directly copyable prompt with:
+- One unnumbered opening task paragraph before the numbered sections.
+- **Exactly thirteen numbered top-level sections**, in the exact order and with the canonical headings below.
+- Eight time-coded story/shot slots in Sections 4–11. For a 30-second prompt, use the supplied example timing as the default: 0–3s, 3–7s, 7–11s, 11–15s, 15–19s, 19–23s, 23–27s, 27–30s. For other runtimes, adapt interval boundaries to the requested duration and story; do not force the 30-second timecodes. If a story genuinely needs fewer than eight distinct beats, keep all eight section headings and explicitly mark merged slots as merged into the named adjacent beat rather than inventing filler action.
+- Complete information in every applicable section. Do not replace the format with a free-form prompt, a screenplay, a storyboard table, a summary or an alternate numbering system.
+- For multiple videos, repeat the complete thirteen-section structure independently for every video. Never write “same as above”, “ditto” or progressively shorter prompts.
 
-Typical mapping examples:
-- Family warmth / togetherness → establish with wide or medium-wide group composition, then use intimate two-shots and selective close-ups.
-- Banter or confrontation between two people → use shot-reverse-shot, over-shoulder or centered two-shots depending tone and space.
-- Crowd reward reveal → start on individuals or small groups, then widen or crane up to reveal scale.
-- Product discovery or reward trigger → use cause-first coverage: reaction lead-in, clean insert of the trigger, then payoff reveal.
+The exact top-level order is:
 
-## Canonical numbered sections
+1. 【一、最高优先级：画面风格及人物年龄】
+2. 【二、参考图片与人物身份锁定】
+3. 【三、视频规格、场景与空间关系】
+4. 【四、[time range]：Opening Hook / Story Beat】
+5. 【五、[time range]：Story Beat】
+6. 【六、[time range]：Story Beat】
+7. 【七、[time range]：Story Beat】
+8. 【八、[time range]：Story Development】
+9. 【九、[time range]：Story Development】
+10. 【十、[time range]：Narrative Payoff】
+11. 【十一、[time range]：独立落版 / Final End Card】
+12. 【十二、声音、音乐与人物对白限制】
+13. 【十三、最终最高优先级限制】
 
-Use a full, independently copyable block per video; adapt time intervals to the story without losing the structure. For a 30s example:
+Do not change the section order. Time-range text and beat labels may adapt to the actual story, but the numbered section structure remains fixed.
 
-【任务总述与核心故事】
+## 3. Required contents by section
 
-【一、最高优先级：视觉、事实、金额及文字限制】
+### Opening task paragraph (unnumbered)
 
-State medium, audience boundaries, exact verified claims, allowed text, and contradictions to avoid. When models confuse currencies or numerical offers, use approved localized notation only and never import any offer amount from an example. Explicitly distinguish registration, deposit and participation requirements, bonus versus winnings. If using post-compositing, instruct the model not to generate readable copy or fake UI. For exact generated text experiments, whitelist all strings and state post QC.
+State:
+- Exact number and order of uploaded references.
+- Target runtime and aspect ratio.
+- Visual medium/style.
+- Whether this is one generation with permitted multi-shot cuts, or a segmented workflow. Do not claim a model can perform a mode unless verified.
+- One concise causal story synopsis.
+- Audience/market and commercial purpose when relevant.
 
+### 【一、最高优先级：画面风格及人物年龄】
+
+Must lock:
+- Visual style and medium (e.g. Blender Stylized 3D CGI or photorealistic live action).
+- Character age requirements; for regulated/adult-only advertising, clearly state all featured/promotional people are adults.
+- What must be preserved from the approved visual direction: materials, palette, lighting, design language and performance feel.
+- What must not be inherited from the KV: poster layout, oversized phone, game UI, promotional text, victory pose, unapproved claims or unrelated props.
+- Style-specific performance grammar. For stylized animation, specify stylized keyframe acting rather than live-action motion-capture behavior when appropriate.
+
+### 【二、参考图片与人物身份锁定】
+
+Map every actual uploaded image in exact upload order:
+- @图片1, @图片2, etc. (or the model interface's actual reference labels).
+- Give each image one clear responsibility: character identity, environment/style, prop/product, first frame, last frame or motion reference.
+- State what each image controls and what it must not contribute.
+- Character sheets control identity, face, body, wardrobe and accessories; KV controls only the assigned art direction/environment/message roles.
+- State who is on-screen, off-screen, silent, speaking and which character owns each line.
+- Prohibit face blending, wardrobe swaps, duplicated main characters and accidental copying of reference-sheet layouts.
+- Never invent an upload, file path, image index or reference capability.
+
+### 【三、视频规格、场景与空间关系】
+
+Specify:
+- Runtime, aspect ratio, resolution if requested, target model/route and single-pass or multi-shot requirement.
+- Location, time of day, weather/lighting sources and persistent set dressing.
+- Character starting positions, entrances/exits, movement paths, eyelines, prop ownership and final positions.
+- Dialogue axis, screen direction, camera side and continuity rules.
+- Foreground, midground and background layout.
+- Lens/shot-language guidance where useful; camera movement must have a narrative reason.
+- The physical and spatial rules that must remain continuous between cuts.
+
+### 【四、[time range]】 through 【十一、[time range]】
+
+Each time-coded slot must use the following **per-beat field structure**. Do not write only a paragraph describing what happens.
+
+- **Narrative Purpose：** what changes in story, information, emotion or viewer understanding in this beat.
+- **Shot Size：** e.g. Wide Shot, Medium-wide, Medium Shot, Medium Close-up, Close-up, Insert.
+- **Camera Angle / Height：** eye-level, low angle, high angle, POV, over-the-shoulder, etc.
+- **Camera Position & Movement：** starting position, direction, speed, motivated movement, stop/hold. If static, say so and explain its purpose.
+- **Blocking & Composition：** exact character positions, eyelines, foreground/background relation, visible and off-screen people, prop placement.
+- **Character Performance：** stimulus → facial reaction → body action → key pose/hold → recovery/settle. Distinguish each character; do not assign silent characters lip movement.
+- **Environment Dynamics：** foreground, midground and background behavior, practical lights, crowd movement and environmental motion. Keep background activity subordinate to the story.
+- **Dialogue & Speaker：** exact line, exact speaker, language/cadence, or explicitly “No dialogue”. Identify VO/O.S. and who must not lip-sync.
+- **Sound Design：** synchronized Foley, ambience, music accent or intentional silence for this beat.
+- **Transition & Continuity：** hard cut, motivated cut, match cut, occlusion transition, continuous move, etc.; preserve axis, eyeline, prop and action continuity.
+- **Shot-specific Constraints：** only the constraints relevant to this beat (screen visibility, no extra character, no UI, no impossible simultaneous viewpoints, no unapproved copy, etc.).
+
+For 30-second videos, use the default eight beat purposes as a starting point: opening hook; story establishment; reaction/complication; response; relationship or action development; information/action progression; payoff; end card. Adapt to the actual story. Do not force a comedy beat or extra character if the story does not need it.
+
+### 【十一、[time range]：独立落版 / Final End Card】
+
+If an end card is required, specify:
+- Whether it is a hard cut or motivated transition.
+- Background only or whether characters are allowed.
+- Exact approved copy, logo, CTA and legal text, or explicitly state that all typography will be added in post.
+- Safe areas, hierarchy, contrast, negative space and required reading time.
+- Whether the final frame must remain completely stable.
+
+If no end card is required, retain Section 11 and specify the actual final narrative shot and final state; do not invent a brand card.
+
+### 【十二、声音、音乐与人物对白限制】
+
+Must specify:
+- Music genre, instrumentation, emotional function and time-coded changes.
+- Dialogue, VO, O.S., ambience, Foley and designed SFX as distinct layers.
+- Exact dialogue and exact speaker; natural local cadence, no improvised lines, lyrics or slogans.
+- Who speaks, who stays silent, whose mouth may move and who must not lip-sync.
+- Relative audio priority and any intentional music drop/hold.
+- Original or properly licensed music/SFX only; do not request recognizable copyrighted songs or film scores without rights.
+
+### 【十三、最终最高优先级限制】
+
+Repeat the few global constraints most likely to fail:
+- Exact runtime/aspect ratio and target generation mode.
+- Character identity and age constraints.
+- Reference-image responsibilities.
+- Style/performance grammar.
+- Spatial continuity, camera axis and prop logic.
+- Exact dialogue/speaker/lip-sync.
+- UI, copy, claims, logo and CTA restrictions.
+- Required ending/final frame.
+- Targeted negatives for anatomy, face drift, extra people, duplicated props, unwanted text or other known failure modes.
+
+Do not paste a generic negative list unrelated to the actual task. Do not contradict allowed motion or story actions.
+
+## 4. Canonical copy-ready skeleton
+
+Use this skeleton. Replace every bracketed field with grounded, task-specific information. Never leave placeholders in the final prompt.
+
+~~~text
+请根据上传的【N】张参考图片，制作一条【时长】、【画幅】、【视觉风格】的【广告/剧情】短片。【说明单次生成与多镜头要求；若未验证模型能力，不要声称模型一定支持】。
+
+【2—4句故事概述：人物关系、触发事件、行为变化、最终结果。】
+
+━━━━━━━━━━━━━━━━━━
+【一、最高优先级：画面风格及人物年龄】
+━━━━━━━━━━━━━━━━━━
+【视觉媒介、风格、材质、光线、表演语法、成年角色要求、KV中不可继承的海报元素。】
+
+━━━━━━━━━━━━━━━━━━
 【二、参考图片与人物身份锁定】
+━━━━━━━━━━━━━━━━━━
+@图片1：【准确资产ID】。只负责【身份/场景/风格/道具等】；不得带入【无关内容】。
+@图片2：【准确资产ID】。只负责【身份/场景/风格/道具等】；不得带入【无关内容】。
+【逐一列出实际上传的所有参考图，锁定人物、衣着、配饰、画面职责及禁止混用项。】
 
-Map @图片1, @图片2, ... to actual uploaded assets in order, not imaginary paths. Each character sheet controls one identity, wardrobe, anatomy and age; KV controls palette, lighting, environment and art direction. KV is not frame 1 unless explicitly requested. Exclude irrelevant poster props and expressions. If references conflict, character identity and verified product assets win; four views are one person. Identify offscreen voices and any extras. Carry forward the KV decomposition: explicitly state who each recurring person is, which relationships matter on screen, which environmental zones matter, and which shot sizes should be favored for those relationships. Do not claim exact platform reference limits without verification.
+━━━━━━━━━━━━━━━━━━
+【三、视频规格、场景与空间关系】
+━━━━━━━━━━━━━━━━━━
+【时长、画幅、分辨率、目标模型/链路、场景地理、人物初始站位、运动路径、道具归属、视线、轴线、前中后景及连续性。】
 
-【三、视频规格、场景与摄影】
+━━━━━━━━━━━━━━━━━━
+【四、[时间范围]：Opening Hook】
+━━━━━━━━━━━━━━━━━━
+Narrative Purpose：【】
+Shot Size：【】
+Camera Angle / Height：【】
+Camera Position & Movement：【】
+Blocking & Composition：【】
+Character Performance：【刺激 → 反应 → 动作 → 停顿/定格 → 收势】
+Environment Dynamics：【前景 / 中景 / 背景】
+Dialogue & Speaker：【准确台词、说话人；无台词则写 No dialogue】
+Sound Design：【】
+Transition & Continuity：【】
+Shot-specific Constraints：【】
 
-Describe location geography, practical sources, foreground/midground/background actions, staging and axis, lens feel, motivated camera movement, performance mode and continuity. Select shot sizes and camera language from the KV decomposition instead of defaulting to generic coverage: decide when the story needs a wide, a two-shot, an over-shoulder, a medium close-up, a clean insert or a reveal shot. Briefly encode the purpose of each key coverage choice. A 30s multi-shot video is not a one-take; permit deliberate cuts while preserving spatial logic. Avoid camera motions with no dramatic function.
+━━━━━━━━━━━━━━━━━━
+【五、[时间范围]：Story Beat】
+━━━━━━━━━━━━━━━━━━
+【按以上相同字段完整填写，不得缩写。】
 
-【四、0—3秒：Opening Hook】
+━━━━━━━━━━━━━━━━━━
+【六、[时间范围]：Story Beat】
+━━━━━━━━━━━━━━━━━━
+【按以上相同字段完整填写，不得缩写。】
 
-【五、3—7秒：Story Beat】
+━━━━━━━━━━━━━━━━━━
+【七、[时间范围]：Story Beat】
+━━━━━━━━━━━━━━━━━━
+【按以上相同字段完整填写，不得缩写。】
 
-【六、7—11秒：Story Beat】
+━━━━━━━━━━━━━━━━━━
+【八、[时间范围]：Story Development】
+━━━━━━━━━━━━━━━━━━
+【按以上相同字段完整填写，不得缩写。】
 
-【七、11—15秒：Story Beat】
+━━━━━━━━━━━━━━━━━━
+【九、[时间范围]：Story Development】
+━━━━━━━━━━━━━━━━━━
+【按以上相同字段完整填写，不得缩写。】
 
-【八、15—19秒：Story Development】
+━━━━━━━━━━━━━━━━━━
+【十、[时间范围]：Narrative Payoff】
+━━━━━━━━━━━━━━━━━━
+【按以上相同字段完整填写，不得缩写。】
 
-【九、19—23秒：Story Development】
+━━━━━━━━━━━━━━━━━━
+【十一、[时间范围]：独立落版 / Final End Card】
+━━━━━━━━━━━━━━━━━━
+【独立落版或最终叙事镜头；准确文案/后期文字、背景、留白、稳定时间。】
 
-【十、23—27秒：Narrative Payoff】
+━━━━━━━━━━━━━━━━━━
+【十二、声音、音乐与人物对白限制】
+━━━━━━━━━━━━━━━━━━
+【音乐风格及时间变化、对白、VO/O.S.、环境声、Foley、SFX、口型归属、版权与混音要求。】
 
-For each beat specify shot size/angle/height, camera position and movement, what is visible and what is offscreen, prior action continuity, actor's stimulus → reaction → next action, exact line and speaker, background behavior, specific synchronized sound. One shot cannot show a front-facing reaction and a phone it faces unless physically possible; split into clean single and separate insert. Maintain dialogue axis and eyelines. Keep object action physically coherent; identify visible trigger before a stylized effect. Do not show an effect before its cause. For VO or O.S. no other person's mouth should lip-sync. Include the absence of dialogue where intentional. Treat each beat as a new decision/information/emotion rather than a camera move alone.
-
-【十一、27—30秒：最终落版】
-
-If required, specify stable final frame, vertical safe areas and clean negative space. If KV is the target layout, recompose horizontal to vertical without cropping; distinguish end composition from first frame. For exact artwork, use approved post asset; do not invent logo or legal copy. In regulated stories separate adult-only commercial information from inappropriate family/minor scenes. Allow sufficient reading time, even if disclosures must appear earlier.
-
-【十二、声音、音乐及人物对白限制】
-
-Write a time-coded music/ambience/Foley/dialogue map. Exact English lines, native local cadence, no improvised slogans or lyrics, no simultaneous speech unless explicitly scripted; nonverbal reactions permitted when appropriate. Maintain separate audio space for each shot. Read motion-and-sound.md for detailed cues.
-
+━━━━━━━━━━━━━━━━━━
 【十三、最终最高优先级限制】
+━━━━━━━━━━━━━━━━━━
+【全片最关键的身份、风格、时轴、空间、对白、商业事实、UI、落版及负面约束。】
+~~~
 
-Repeat only the critical non-negotiables likely to fail: duration target, style, identity, consistent spatial geography, correct claim, no extra text, screen requirements, synchronized speech, anatomy, end frame. Do not contradict permitted motion or emotional exaggeration. Do not ban intentional cuts in multi-shot narrative.
+## 5. Pre-delivery validation (mandatory)
 
-## Batch delivery
+For every video prompt, check:
+- One unnumbered task overview is present.
+- Exactly thirteen numbered top-level sections appear in order.
+- Sections 1–3 define style/age, actual reference mapping and scene/spatial setup.
+- Sections 4–11 cover the entire runtime with contiguous, non-overlapping time ranges; no gap or unexplained overlap.
+- Every actual beat includes all applicable per-beat fields. No generic “camera moves dynamically” in place of a shot plan.
+- Section 12 has the sound/dialogue/lip-sync plan.
+- Section 13 has the global highest-priority constraints.
+- Every @image reference exists in the upload order and has one defined role.
+- No omitted beat, placeholder, “same as above”, conflicting instruction or unsupported model capability remains.
 
-Each ID gets title, upload order, full video prompt, exact post-production instructions. Store global naming/QC once outside prompt blocks but repeat any generation-critical constraint inside each prompt. Markdown is the default for handoff. Use Chinese instructions, English technical terms and visible copy/dialogue unless the user requests another language. No progressively shorter scripts. Check every script has complete, adjacent intervals ending at requested duration, no omitted scene, no references not on its upload list. Output complete revisions rather than scattered addenda.
-
-## Director preflight and batch integrity
-
-Before drafting, lock the director's intended viewer experience, performance grammar, environment activity, motivated camera/editing choices, sound functions and acceptance level. Read director-review.md via the core workflow. Start from the KV decomposition: cast, relationships, scene geography, hero props and message hierarchy should directly inform coverage strategy. When revising, explicitly preserve accepted creative elements; apply changed decisions both at the global control layer and in the affected time-coded action/audio units. Do not solve a motion defect with identity redesign unless identity is the defect.
-
-Before handoff, audit each ID for all applicable canonical sections, actual reference IDs, contiguous timing, visible/offscreen logic, unique acting and motion beats, exact speech ownership, background behavior, synchronized sound, final state, restrictions and post notes. Ensure late-batch entries are equally executable; do not enforce identical wording or length. Avoid conflicting directives such as “natural human movement” combined with “elastic keyframe animation” or “no camera movement” across a scene requiring tracking. If a contradiction is intentional (stable phone insert within dynamic film), state its time scope.
+If any check fails, revise before delivery.
