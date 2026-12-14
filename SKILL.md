@@ -6,9 +6,24 @@ description: Turn an approved commercial Key Visual into a low-retry, production
 
 # KV to Video Director
 
-## Version 1.3 — KV decomposition, autonomous directing and budget-aware model routing
+## Version 1.4 — Mandatory character and video prompt structures
 
 Preserve the human director as final creative and commercial decision owner. Use the skill to surface choices, translate intent, and diagnose gaps; never equate prompt execution with directing.
+
+## Mandatory prompt-format gate — non-negotiable
+
+Whenever this Skill writes a **character-extraction prompt**, it MUST follow the exact five-section structure in [Character Extraction Prompt — Mandatory 5-Section Contract](references/character-extraction.md):
+1. 【一、提取对象与身份锁定】
+2. 【二、恢复自然标准表情】
+3. 【三、人物标准姿势】
+4. 【四、Character Identity Sheet排版】
+5. 【五、渲染风格与限制】
+
+Whenever this Skill writes a **video-generation prompt**, it MUST follow the exact thirteen-section structure in [Video Generation Prompt — Mandatory 13-Section Contract](references/director-prompt.md): an unnumbered task overview, followed by the thirteen numbered sections in the specified order. Sections 4–11 must contain time-coded beats and the complete per-beat directing fields.
+
+These are required output contracts, not suggestions. Do not replace them with a free-form paragraph, a generic screenplay, a storyboard table, a shortened prompt, a custom heading system or a summary. Do not omit sections. Keep the canonical headings and order; fill them with task-specific content. If a field is genuinely inapplicable, state that explicitly rather than silently dropping it. For multiple characters or multiple videos, output a separate complete prompt for each item. Never use “same as above”, “ditto”, “same setup” or progressively shorter prompts.
+
+Before delivery, run the validation checklist at the end of each reference document. If the required section count, order, reference mapping, time coverage or per-beat fields are incomplete, revise the output before sending it. This gate overrides any older examples or generic prompt-writing habits elsewhere in the Skill.
 
 ## Core contract
 
@@ -17,8 +32,8 @@ Treat the Key Visual (KV) as art direction, cast relationship and commercial mes
 ## Route the task
 
 - Diagnose only: inspect the KV and creative brief; propose cast, story, missing references and reference mapping. Stop if the user asks for assessment before writing.
-- Asset stage: write independent character extraction/adaptation prompts, one per recurring character. Do not generate a new design system when the existing KV is approved.
-- Video stage: if asset mapping and story are approved, write all requested full Director Prompts immediately; no repeated confirmation. Use a single complete time axis per video unless the user requests separate clips. Distinguish target runtime from verified platform capabilities.
+- Asset stage: write independent character extraction/adaptation prompts, one per recurring character. Every prompt MUST use the exact five-section contract in [Character extraction](references/character-extraction.md). Do not generate a new design system when the existing KV is approved.
+- Video stage: if asset mapping and story are approved, write all requested full Director Prompts immediately; no repeated confirmation. Every prompt MUST use the exact thirteen-section contract in [Director prompt architecture](references/director-prompt.md), including the unnumbered task overview, reference map, scene/spatial plan, time-coded beats, sound plan and final constraints. Use a single complete time axis per video unless the user requests separate clips. Distinguish target runtime from verified platform capabilities.
 - Director review / repair stage: read [Director decision and review](references/director-review.md). Inspect actual result if available; otherwise treat user feedback as reported. Distinguish observed symptom, suspected cause, alternative cause, decision, scoped change and retest criteria. Preserve accepted aspects, revise global locks and affected time-coded shots, and issue a complete new version when requested. Do not silently change the story or demand another confirmation for an approved decision.
 - Full package: deliver a Markdown handoff with the selected route, one affordable fallback, only the necessary asset prompts (if any), ordered reference map, full video prompts, post-production, QC, assumptions. For users without premium-model access, provide a complete executable low-cost path. For batch tasks do not abbreviate later prompts or write “same as above.”
 
@@ -42,6 +57,10 @@ Before writing final prompts, apply the preflight in [Director decision and revi
 - Compare completed advertising outcomes, not raw generation maximum duration or aesthetic demos. Keep post-produced approved UI/CTA and human QC in every route.
 
 ## Hard output rules
+
+- **Mandatory structure:** character-extraction prompts use exactly five numbered sections; video-generation prompts use exactly thirteen numbered sections plus the unnumbered task overview. Follow the two reference contracts literally. Do not improvise a different prompt format.
+- **Mandatory per-beat structure:** every video time segment must specify narrative purpose, shot size, camera angle/height, camera position/movement, blocking/composition, character performance, environment dynamics, dialogue/speaker, sound design, transition/continuity and shot-specific constraints. Explicitly state “No dialogue” or “static camera” when applicable.
+- **Mandatory completeness audit:** before delivery, count the sections and check their order, timecode coverage, actual reference-image mapping, speaker/lip-sync ownership and all applicable per-beat fields. If any are missing, fix the prompt before sending it.
 
 - Match the requested number of prompts, duration, aspect ratio and production surface. When a brief specifies a target runtime, aspect ratio and single-generation multi-shot sequence, treat those as workflow targets rather than proof of native model/API limits. Do not invent parameter names or reference-input limits; verify when API integration is required. Do not silently split the clip.
 - Keep each prompt self-contained, with stable anchors, ordered references, numbered sections, complete timecodes, exact dialogue, audio cue map and final targeted negatives. Do not collapse later batch entries into summaries. Perform a per-ID completeness audit against the same required control fields, not an arbitrary identical word count; use scene complexity to allocate detail. Use original music or licensed material.
